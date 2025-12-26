@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sum Of Digits</title>
+</head>
+<body>
+    <script>
+        // 1. User Input
+        let number = parseInt(prompt("Enter a positive number:"));
+        let sum = 0;
+
+        // Input validation
+        if (isNaN(number) || number < 0) {
+            document.write("Please enter a valid positive number.");
+        } else {
+            let temp = number;
+
+            // 2 & 3. Digit Extraction and Summation Process
+            while (temp > 0) {
+                let lastDigit = temp % 10; // Extract last digit
+                sum += lastDigit;           // Add to sum
+                temp = Math.floor(temp / 10); // Remove last digit
+            }
+
+            // 4. Output Display
+            document.write("The sum of digits of " + number + " is: " + sum);
+        }
+    </script>
+</body>
+</html>

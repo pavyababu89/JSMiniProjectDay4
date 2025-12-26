@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pattern Generator</title>
+</head>
+<body>
+     <h2>Right-Angled Triangle</h2>
+    <script>
+        let rows = 5;
+        for (let i = 1; i <= rows; i++) {
+            let pattern = "";
+            for (let j = 1; j <= i; j++) {
+                pattern += "*";
+            }
+            document.write(pattern + "<br>");
+        }
+    </script>
+
+    <h2>Inverted Right-Angled Triangle</h2>
+    <script>
+        let rows2 = 5;
+        for (let i = rows2; i >= 1; i--) {
+            let pattern = "";
+            for (let j = 1; j <= i; j++) {
+                pattern += "*";
+            }
+            document.write(pattern + "<br>");
+        }
+    </script>
+
+    <h2>Pyramid Pattern</h2>
+    <script>
+        let rows3 = 5;
+        for (let i = 1; i <= rows3; i++) {
+            let pattern = "";
+            // Add spaces
+            for (let j = 1; j <= rows3 - i; j++) {
+                pattern += "&nbsp;"; // use non-breaking space for HTML
+            }
+            // Add stars
+            for (let k = 1; k <= 2*i - 1; k++) {
+                pattern += "*";
+            }
+            document.write(pattern + "<br>");
+        }
+    </script>
+</body>
+</html>

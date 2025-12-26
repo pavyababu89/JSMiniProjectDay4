@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart system</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #cart {
+            margin-top: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        button {
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Shopping Cart System</h1>
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="viewCart()">View Cart</button>
+    <button onclick="removeItem()">Remove Item</button>
+    <button onclick="exitCart()">Exit</button>
+
+    <div id="cart"></div>
+
+    <script>
+        let cart = [];
+
+        function addItem() {
+            let itemName = prompt("Enter the item name (or type 'exit' to stop):");
+            if (!itemName || itemName.toLowerCase() === "exit") return;
+            
+            let itemPrice = parseFloat(prompt("Enter the item price:"));
+            if (isNaN(itemPrice) || itemPrice <= 0) {
+                alert("Invalid price. Please try again.");
+                return;
+            }
+
+            cart.push({ name: itemName, price: itemPrice });
+            alert(`${itemName} added to the cart.`);
+        }
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert("Your cart is empty.");
+                return;
+            }
+
+            let cartDetails = "Items in your cart:\n";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                cartDetails += `${index + 1}. ${item.name} - $${item.price.toFixed(2)}\n`;
+                total += item.price;
+            });
+
+            cartDetails += `\nTotal Price: $${total.toFixed(2)}`;
+            alert(cartDetails);
+        }
+
+        function removeItem() {
+            if (cart.length === 0) {
+                alert("Your cart is empty.");
+                return;
+            }
+
+            let itemIndex = parseInt(prompt("Enter the item number to remove:")) - 1;
+            if (isNaN(itemIndex) || itemIndex < 0 || itemIndex >= cart.length) {
+                alert("Invalid item number.");
+                return;
+            }
+
+            let removedItem = cart.splice(itemIndex, 1);
+            alert(`${removedItem[0].name} removed from the cart.`);
+        }
+
+        function exitCart() {
+            alert("Thank you for shopping!");
+            cart = [];
+            document.getElementById("cart").innerHTML = "";
+        }
+    </script>
+</body>
+</html>

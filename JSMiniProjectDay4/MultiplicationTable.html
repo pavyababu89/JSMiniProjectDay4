@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Table Generator</title>
+</head>
+<body>
+    <h2>Multiplication Table Generator</h2>
+
+    <script>
+        // Step 1: Get user input
+        let num = prompt("Enter a number to generate its multiplication table:");
+
+        // Convert input to number
+        num = Number(num);
+
+        // Check if input is a valid number
+        if (isNaN(num)) {
+            document.write("Please enter a valid number!");
+        } else {
+            document.write(`<h3>Multiplication Table of ${num}</h3>`);
+            
+            // Step 2: Loop from 1 to 10
+            for (let i = 1; i <= 10; i++) {
+                // Step 3: Multiply number with loop counter
+                let result = num * i;
+
+                // Step 4: Display the result
+                document.write(`${num} x ${i} = ${result}<br>`);
+            }
+        }
+    </script>
+</body>
+</html>

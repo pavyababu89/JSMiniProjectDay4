@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATM Withdrawal</title>
+</head>
+<body>
+    <h2>ATM Cash Withdrawal System</h2>
+    <button onclick="atmSystem()">Access ATM</button>
+
+    <script>
+        function atmSystem() {
+            let balance = 5000; // initial account balance
+            let action = prompt("Welcome to the ATM!\nChoose an action:\n1. Check Balance\n2. Withdraw Cash");
+
+            if (action === "1") {
+                alert("Your current balance is: ₹" + balance);
+            } 
+            else if (action === "2") {
+                let withdrawAmount = prompt("Enter the amount to withdraw:");
+                withdrawAmount = Number(withdrawAmount);
+
+                if (isNaN(withdrawAmount) || withdrawAmount <= 0) {
+                    alert("Invalid amount entered!");
+                } 
+                else if (withdrawAmount > balance) {
+                    alert("Insufficient funds! Your balance is ₹" + balance);
+                } 
+                else {
+                    balance -= withdrawAmount;
+                    alert("Withdrawal successful! ₹" + withdrawAmount + " withdrawn.\nRemaining balance: ₹" + balance);
+                }
+            } 
+            else {
+                alert("Invalid action selected!");
+            }
+        }
+    </script>
+</body>
+</html>
